@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zeus Evolution — Variantes Etapa 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-2: #f0ede6;
+    --surface-3: #e8e4db;
+    --border: #ddd9d0;
+    --fg: #1c1a16;
+    --fg-muted: #5c5848;
+    --fg-subtle: #9e9a8e;
+    --purple: #4a3fc0;
+    --purple-light: #ebe8ff;
+    --purple-border: #c5bef5;
+    --blue: #1a4fba;
+    --blue-light: #edf2ff;
+    --blue-border: #b8cef8;
+    --teal: #0a6e5c;
+    --teal-light: #e6f7f4;
+    --teal-border: #8fd4c8;
+    --amber: #a05c00;
+    --amber-light: #fff8ed;
+    --amber-border: #f5d08a;
+    --display: 'Fraunces', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(247,245,240,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1600px; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .nav-logo { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+  .nav-logo .pill { font-family: var(--mono); font-size: 10px; background: var(--purple-light); border: 1px solid var(--purple-border); color: var(--purple); padding: 2px 8px; border-radius: 999px; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-link { font-size: 12px; padding: 4px 10px; border-radius: 6px; color: var(--fg-muted); text-decoration: none; border: none; background: none; font-family: var(--sans); cursor: pointer; transition: color .15s, background .15s; }
+  .nav-link:hover { color: var(--fg); background: var(--surface-2); }
+
+  /* HERO */
+  .hero { max-width: 1600px; margin: 0 auto; padding: 64px 48px 56px; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 10.5px; color: var(--fg-subtle); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+  .hero-title { font-family: var(--display); font-size: clamp(32px, 4.5vw, 50px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; color: var(--fg); margin-bottom: 4px; }
+  .hero-sub { font-family: var(--display); font-size: 14px; font-weight: 300; color: var(--fg-subtle); letter-spacing: .03em; margin-bottom: 48px; }
+
+  /* PROYECTO CARDS */
+  .projects { max-width: 1600px; margin: 0 auto; padding: 0 48px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .project { border-top: 1px solid var(--border); padding: 52px 0; }
+  .project:last-child { border-bottom: 1px solid var(--border); }
+
+  .project-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; }
+  .project-key { font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 5px; flex-shrink: 0; }
+  .project-num { font-family: var(--mono); font-size: 11px; color: var(--fg-subtle); }
+  .project-title { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; color: var(--fg); letter-spacing: -.02em; }
+
+  .project-body { display: flex; flex-direction: column; gap: 32px; }
+
+
+  /* PUNTOS */
+  .points { display: flex; flex-direction: column; gap: 0; }
+  .point { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .point:last-child { border-bottom: none; }
+  .point-title { font-size: 20px; font-weight: 700; color: var(--fg); margin-bottom: 7px; }
+  .point-desc { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+  .point-sub { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--border); }
+  .point-sub-item { font-size: 16px; color: var(--fg-muted); line-height: 1.7; }
+  .point-sub-item::before { content: '·  '; color: var(--fg-subtle); font-size: 16px; }
+
+  /* PROTOTIPOS */
+  .protos { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px; }
+  .proto-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .18s, box-shadow .18s, transform .18s; width: 220px; flex-shrink: 0; }
+  .proto-card:hover { border-color: var(--purple-border); transform: translateY(-2px); box-shadow: 0 8px 24px -6px rgba(74,63,192,.1); }
+  .proto-card-img { height: 150px; border-bottom: 1px solid var(--border); overflow: hidden; position: relative; }
+  .proto-card-img iframe { width: 1440px; height: 900px; transform: scale(0.19); transform-origin: top left; position: absolute; top: 0; left: 0; border: none; pointer-events: none; background: #fff; }
+  .proto-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .proto-card-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 35%,var(--surface) 100%); pointer-events:none; }
+  .proto-card-stitch { height: 96px; border-bottom: 1px solid var(--border); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #f5f2ff 0%, #eef4ff 100%); transition: background .2s; }
+  .proto-card:hover .proto-card-stitch { background: linear-gradient(135deg, #ede8ff 0%, #e5f0ff 100%); }
+  .proto-card-figma { height: 96px; border-bottom: 1px solid var(--border); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #f0fff8 0%, #e8f8ff 100%); transition: background .2s; }
+  .proto-card:hover .proto-card-figma { background: linear-gradient(135deg, #e0fff0 0%, #d8f0ff 100%); }
+  .proto-badge { font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; }
+  .badge-stitch { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
+  .badge-figma  { background: #e0fff0; color: #0a6e3e; border: 1px solid #8fd4b8; }
+  .badge-html   { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+  .badge-img    { background: var(--teal-light); color: var(--teal); border: 1px solid var(--teal-border); }
+  .proto-icon { font-size: 20px; opacity: .5; }
+  .proto-hint { font-size: 10px; color: var(--fg-subtle); font-family: var(--mono); }
+  .proto-card-body { padding: 12px 14px 14px; }
+  .proto-card-title { font-size: 13px; font-weight: 600; color: var(--fg); margin-bottom: 3px; }
+  .proto-card-sub { font-size: 11.5px; color: var(--fg-muted); }
+
+  /* COLOR VARIANTS */
+  .p-purple .project-key { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
+  .p-blue   .project-key { background: var(--blue-light);   color: var(--blue);   border: 1px solid var(--blue-border); }
+  .p-teal   .project-key { background: var(--teal-light);   color: var(--teal);   border: 1px solid var(--teal-border); }
+  .p-amber  .project-key { background: var(--amber-light);  color: var(--amber);  border: 1px solid var(--amber-border); }
+  .p-purple .project-title { color: var(--purple); }
+  .p-blue   .project-title { color: var(--blue); }
+  .p-teal   .project-title { color: var(--teal); }
+  .p-amber  .project-title { color: var(--amber); }
+  .p-purple .proto-card:hover { border-color: var(--purple-border); }
+  .p-blue   .proto-card:hover { border-color: var(--blue-border); }
+  .p-teal   .proto-card:hover { border-color: var(--teal-border); }
+  .p-amber  .proto-card:hover { border-color: var(--amber-border); }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 22px 48px; max-width: 1600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .footer span { font-size: 11px; color: var(--fg-subtle); }
+  .footer .logo { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--fg-muted); }
+
+  /* MODAL */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(28,26,22,.75); backdrop-filter:blur(6px); z-index:200; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:1160px; height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 80px -20px rgba(0,0,0,.25); animation:mIn .22s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes mIn { from{opacity:0;transform:scale(.95) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .modal-header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+  .modal-header h2 { font-family:var(--display); font-size:15px; font-weight:600; color:var(--fg); }
+  .modal-close { width:28px; height:28px; border-radius:7px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--fg-muted); transition:background .15s; }
+  .modal-close:hover { background:var(--surface-3); }
+  .modal-body { flex:1; overflow:hidden; background:#f4f4f0; position:relative; }
+  .modal-body .scaler { position:absolute; inset:0; overflow:hidden; }
+  .modal-body iframe { border:none; display:block; position:absolute; top:0; left:0; }
+  .modal-body img { width:100%; height:100%; object-fit:contain; background:#f0ede6; display:block; }
+  .modal-note { padding:8px 20px; background:var(--surface-2); border-top:1px solid var(--border); font-size:11px; color:var(--fg-subtle); flex-shrink:0; }
+  kbd { font-family:var(--mono); font-size:10px; background:var(--surface-3); border:1px solid var(--border); border-radius:4px; padding:1px 5px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Zeus Evolution <span class="pill">Variantes · Etapa 1</span></div>
+    <div class="nav-links">
+      <div style="display:flex;gap:2px;border:1px solid var(--border);border-radius:8px;padding:3px;background:var(--surface-2);">
+        <button id="tab-pantallas" onclick="switchTab('pantallas')" style="font-size:12.5px;padding:5px 16px;border-radius:6px;background:var(--surface);color:var(--fg);font-weight:500;border:none;font-family:var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);">Pantallas</button>
+        <button id="tab-flujos" onclick="switchTab('flujos')" style="font-size:12.5px;padding:5px 16px;border-radius:6px;background:none;color:var(--fg-muted);border:none;font-family:var(--sans);cursor:pointer;">Flujos</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="view-pantallas">
+<div class="hero">
+  <div class="hero-eyebrow">Proyecto</div>
+  <div class="hero-title">Variantes en Zeus Evolution</div>
+  <div class="hero-sub">Incluye</div>
+</div>
+
+<div class="projects">
+
+  <!-- ══════════════════════════════
+       1. ABM PRODUCTOS
+  ══════════════════════════════ -->
+  <div id="abm" class="project p-purple">
+    <div class="project-header">
+      <span class="project-key">ZE-365</span>
+      <span class="project-num">01</span>
+      <span class="project-title">ABM Productos</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;"><a href="https://infosistech.atlassian.net/browse/ZE-365" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#ebe8ff;color:#4a3fc0;border:1px solid #c5bef5;text-decoration:none;white-space:nowrap;">ZE-365</a><a href="https://infosistech.atlassian.net/browse/ZE-379" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#ebe8ff;color:#4a3fc0;border:1px solid #c5bef5;text-decoration:none;white-space:nowrap;">ZE-379 Grilla</a><a href="https://infosistech.atlassian.net/browse/ZE-392" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#ebe8ff;color:#4a3fc0;border:1px solid #c5bef5;text-decoration:none;white-space:nowrap;">ZE-392 Formulario</a><a href="https://infosistech.atlassian.net/browse/ZE-394" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#ebe8ff;color:#4a3fc0;border:1px solid #c5bef5;text-decoration:none;white-space:nowrap;">ZE-394 Selector</a></div>
+    <div class="project-body">
+      <div class="points">
+        <div class="point">
+          <div class="point-title">→ Grilla</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Visual nueva, sin paginación</div>
+            <div class="point-sub-item">Configurable por usuario — columnas, orden, visibilidad</div>
+            <div class="point-sub-item">Búsqueda y filtros avanzados en panel lateral</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Formulario</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Visual nueva, en panel lateral, con secciones</div>
+            <div class="point-sub-item">Configurable por usuario — campos, orden, visibilidad</div>
+            <div class="point-sub-item">Entidades relacionadas: ABMs — simples, medias y complejas</div>
+            <div class="point-sub-item">Integraciones — E-Commerce · Mercado Libre · Billap · Carta</div>
+            <div class="point-sub-item">Imágenes</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Selector</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Visual redefinida</div>
+            <div class="point-sub-item">Reutilizable desde cualquier proceso ZE</div>
+          </div>
+        </div>
+      </div>
+      <div class="protos">
+        <a class="proto-card" href="https://www.figma.com/proto/Bgm5vYeijJSyTYzaqc7s1j/Productos?node-id=7519-5659&t=MhDl0PV7FQHqY0mT-0&scaling=min-zoom&content-scaling=fixed&page-id=7516%3A5658" target="_blank" rel="noopener">
+          <div class="proto-card-figma">
+            <span class="proto-icon">◈</span>
+            <span class="proto-badge badge-figma">Figma</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">ABM Productos</div>
+            <div class="proto-card-sub">ZE-379 · ZE-392</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       3. STOCK
+  ══════════════════════════════ -->
+  <div id="stock" class="project p-teal">
+    <div class="project-header">
+      <span class="project-key">ZE-387</span>
+      <span class="project-num">02</span>
+      <span class="project-title">Stock</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;"><a href="https://infosistech.atlassian.net/browse/ZE-387" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#e6f7f4;color:#0a6e5c;border:1px solid #8fd4c8;text-decoration:none;white-space:nowrap;">ZE-387</a><a href="https://infosistech.atlassian.net/browse/ZE-466" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#e6f7f4;color:#0a6e5c;border:1px solid #8fd4c8;text-decoration:none;white-space:nowrap;">ZE-466 Ficha</a><a href="https://infosistech.atlassian.net/browse/ZE-456" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#e6f7f4;color:#0a6e5c;border:1px solid #8fd4c8;text-decoration:none;white-space:nowrap;">ZE-456 Ajuste producto</a><a href="https://infosistech.atlassian.net/browse/ZE-498" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#e6f7f4;color:#0a6e5c;border:1px solid #8fd4c8;text-decoration:none;white-space:nowrap;">ZE-498 Ajuste concepto</a></div>
+    <div class="project-body">
+      <div class="points">
+        <div class="point">
+          <div class="point-title">→ Ficha de Stock General</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Nueva visual</div>
+            <div class="point-sub-item">Tarjetas resumen de información de stock en cabecera</div>
+            <div class="point-sub-item">Filtros en panel lateral</div>
+            <div class="point-sub-item">Se mantiene funcionalidad actual</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Ajuste de Stock por Producto y por Concepto</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Nueva visual</div>
+            <div class="point-sub-item">Nuevo: dato de ítems procesados</div>
+            <div class="point-sub-item">Se modifica la opción para el ingreso de productos</div>
+            <div class="point-sub-item">Panel lateral para notas, atributos (ubicaciones, lote, despacho, serie) e imágenes</div>
+            <div class="point-sub-item">Configuración de grilla por el usuario</div>
+            <div class="point-sub-item">Nueva opción para ejecutar acciones sobre cada línea</div>
+            <div class="point-sub-item">Entidades relacionadas: ABM Conceptos → Conceptos de stock (Selector)</div>
+          </div>
+        </div>
+      </div>
+      <div class="protos">
+        <a class="proto-card" href="#" data-src="04_Ficha_Stock_sin_variantes.html" data-type="html" data-title="Ficha de Stock — Sin variantes · ZE-466">
+          <div class="proto-card-img"><iframe src="04_Ficha_Stock_sin_variantes.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Ficha de Stock — Artículo simple</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-466</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="05_Ficha_Stock_con_variantes.html" data-type="html" data-title="Ficha de Stock — Con variantes · ZE-463">
+          <div class="proto-card-img"><iframe src="05_Ficha_Stock_con_variantes.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Ficha de Stock — Con variantes</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-463</div>
+          </div>
+        </a>
+        <a class="proto-card" href="https://stitch.withgoogle.com/preview/2352401992178526253?node-id=128446cfa7c84e21ad13ba13918d2f46" target="_blank" rel="noopener">
+          <div class="proto-card-stitch">
+            <span class="proto-icon">✦</span>
+            <span class="proto-badge badge-stitch">Stitch</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Ajuste de Stock por Artículo</div>
+            <div class="proto-card-sub">ZE-456</div>
+          </div>
+        </a>
+        <a class="proto-card" href="https://stitch.withgoogle.com/preview/18180693758944354462?node-id=64447ae501d240c1969785168e96cc0e" target="_blank" rel="noopener">
+          <div class="proto-card-stitch">
+            <span class="proto-icon">✦</span>
+            <span class="proto-badge badge-stitch">Stitch</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Ajuste de Stock por Concepto</div>
+            <div class="proto-card-sub">ZE-498</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       4. FACTURACIÓN AUTOMÁTICA
+  ══════════════════════════════ -->
+  <div id="facturacion" class="project p-amber">
+    <div class="project-header">
+      <span class="project-key">ZE-305</span>
+      <span class="project-num">03</span>
+      <span class="project-title">Facturación Automática</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;"><a href="https://infosistech.atlassian.net/browse/ZE-305" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#fff8ed;color:#a05c00;border:1px solid #f5d08a;text-decoration:none;white-space:nowrap;">ZE-305</a><a href="https://infosistech.atlassian.net/browse/ZE-558" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#fff8ed;color:#a05c00;border:1px solid #f5d08a;text-decoration:none;white-space:nowrap;">ZE-558 Automatizaciones</a><a href="https://infosistech.atlassian.net/browse/ZE-561" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#fff8ed;color:#a05c00;border:1px solid #f5d08a;text-decoration:none;white-space:nowrap;">ZE-561 Comprobantes</a></div>
+    <div class="project-body">
+      <div class="points">
+        <div class="point">
+          <div class="point-title">→ ABM de Automatizaciones</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Asistente de configuración para la automatización</div>
+            <div class="point-sub-item">Filtros de pedidos que ingresan al circuito</div>
+            <div class="point-sub-item">Condiciones y características de la emisión</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Gestión de Comprobantes</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Resultados del proceso automático (Pedido → Factura)</div>
+            <div class="point-sub-item">Pedidos facturados y no facturados con motivo</div>
+            <div class="point-sub-item">Emisión de notas de crédito automáticas</div>
+            <div class="point-sub-item">Auditoría: Usuario Automatización</div>
+          </div>
+        </div>
+      </div>
+      <div class="protos">
+        <a class="proto-card" href="https://stitch.withgoogle.com/preview/6725138277815588180?node-id=584208634cfd42f99a2a90a9f73ffb19" target="_blank" rel="noopener">
+          <div class="proto-card-stitch">
+            <span class="proto-icon">✦</span>
+            <span class="proto-badge badge-stitch">Stitch</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Configuración de la Automatización</div>
+            <div class="proto-card-sub">ZE-558</div>
+          </div>
+        </a>
+        <a class="proto-card" href="https://stitch.withgoogle.com/preview/17752627570078027342?node-id=1148cef3f4e74bcf80cf149c4cf843c9" target="_blank" rel="noopener">
+          <div class="proto-card-stitch">
+            <span class="proto-icon">✦</span>
+            <span class="proto-badge badge-stitch">Stitch</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Gestión de Comprobantes</div>
+            <div class="proto-card-sub">ZE-561</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       4. VARIANTES
+  ══════════════════════════════ -->
+  <div id="variantes" class="project p-blue">
+    <div class="project-header">
+      <span class="project-key">ZE-467</span>
+      <span class="project-num">04</span>
+      <span class="project-title">Variantes — Etapa 1</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;"><a href="https://infosistech.atlassian.net/browse/ZE-467" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-467</a><a href="https://infosistech.atlassian.net/browse/ZE-452" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-452</a><a href="https://infosistech.atlassian.net/browse/ZE-453" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-453</a><a href="https://infosistech.atlassian.net/browse/ZE-457" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-457</a><a href="https://infosistech.atlassian.net/browse/ZE-458" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-458</a><a href="https://infosistech.atlassian.net/browse/ZE-460" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-460</a><a href="https://infosistech.atlassian.net/browse/ZE-461" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-461</a><a href="https://infosistech.atlassian.net/browse/ZE-465" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:#edf2ff;color:#1a4fba;border:1px solid #b8cef8;text-decoration:none;white-space:nowrap;">ZE-465</a></div>
+    <div class="project-body">
+      <div class="points">
+        <div class="point">
+          <div class="point-title">→ ABM Agrupadores</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Gestión de agrupadores reutilizables</div>
+            <div class="point-sub-item">Valores por agrupador</div>
+            <div class="point-sub-item">Importación masiva con archivo</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ ABM Productos › Variantes</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Asociación de agrupadores y valores al producto</div>
+            <div class="point-sub-item">Criterio de precio por variante</div>
+            <div class="point-sub-item">Generación automática de variantes</div>
+            <div class="point-sub-item">Importación masiva con archivo</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Gestión de Variantes</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Grilla con filtros y panel lateral</div>
+            <div class="point-sub-item">Atributos propios — código de barras, imágenes, precio adicional</div>
+            <div class="point-sub-item">Generación de variantes faltantes</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Gestión de Precios de Variantes</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Modificación manual</div>
+            <div class="point-sub-item">Modificación masiva con importación de archivo</div>
+            <div class="point-sub-item">Grilla editable con acciones</div>
+          </div>
+        </div>
+        <div class="point">
+          <div class="point-title">→ Widgets para Comprobantes</div>
+          <div class="point-sub">
+            <div class="point-sub-item">Widget cuadrícula — vista matricial, carga masiva</div>
+            <div class="point-sub-item">Widget selector — dropdowns por atributo</div>
+            <div class="point-sub-item">Stock y precio adicional visible</div>
+          </div>
+        </div>
+      </div>
+      <div class="protos">
+        <a class="proto-card" href="#" data-src="01_ABM_Agrupadores.html" data-type="html" data-title="ABM de Agrupadores · ZE-457">
+          <div class="proto-card-img"><iframe src="01_ABM_Agrupadores.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">ABM Agrupadores</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-457</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="02_Variantes_ABM_Productos.html" data-type="html" data-title="ABM Productos — Variantes · ZE-457">
+          <div class="proto-card-img"><iframe src="02_Variantes_ABM_Productos.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">ABM Productos › Variantes</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-457</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="03_Gestion_de_Variantes.html" data-type="html" data-title="Gestión de Variantes · ZE-458">
+          <div class="proto-card-img"><iframe src="03_Gestion_de_Variantes.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Gestión de Variantes</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-458</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="08_Gestion_de_Precios.html" data-type="html" data-title="Gestión de Precios · ZE-465">
+          <div class="proto-card-img"><iframe src="08_Gestion_de_Precios.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Gestión de Precios</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-465</div>
+          </div>
+        </a>
+        <a class="proto-card" href="https://stitch.withgoogle.com/preview/6725138277815588180?node-id=45c36cc050b44550aa29deb46fb7b615" target="_blank" rel="noopener">
+          <div class="proto-card-stitch">
+            <span class="proto-icon">✦</span>
+            <span class="proto-badge badge-stitch">Stitch</span>
+            <span class="proto-hint">Abre en nueva pestaña →</span>
+          </div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Gestión de Precios</div>
+            <div class="proto-card-sub">ZE-465</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="06_Widget_cuadricula.html" data-type="html" data-title="Widget cuadrícula · ZE-460">
+          <div class="proto-card-img"><iframe src="06_Widget_cuadricula.html" loading="lazy" scrolling="no"></iframe></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Widget cuadrícula</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-html">HTML</span> ZE-460</div>
+          </div>
+        </a>
+        <a class="proto-card" href="#" data-src="07_Widget_variante.png" data-type="image" data-title="Widget con filtros · ZE-461">
+          <div class="proto-card-img"><img src="07_Widget_variante.png" alt="Widget con filtros" /></div>
+          <div class="proto-card-body">
+            <div class="proto-card-title">Widget con filtros</div>
+            <div class="proto-card-sub"><span class="proto-badge badge-img">Mockup</span> ZE-461</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /view-pantallas -->
+
+<div id="view-flujos" style="display:none">
+<div style="max-width:1600px;margin:0 auto;padding:48px 48px 80px;">
+
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-subtle);margin-bottom:40px;">Flujos del proyecto</div>
+
+  <div style="margin-bottom:64px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--purple-border);">
+      <span style="font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--purple-light);color:var(--purple);border:1px solid var(--purple-border);">ZE-365</span>
+      <span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:var(--fg);letter-spacing:-.01em;">ABM Productos</span>
+    </div>
+    <img src="flujo_abm.png" style="width:800px;height:542px;max-width:100%;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:block;" />
+  </div>
+
+  <div style="margin-bottom:64px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--teal-border);">
+      <span style="font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--teal-light);color:var(--teal);border:1px solid var(--teal-border);">ZE-387</span>
+      <span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:var(--fg);letter-spacing:-.01em;">Stock</span>
+    </div>
+    <img src="flujo_stock.png" style="width:1380px;height:692px;max-width:100%;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:block;" />
+  </div>
+
+  <div style="margin-bottom:64px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--amber-border);">
+      <span style="font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-border);">ZE-305</span>
+      <span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:var(--fg);letter-spacing:-.01em;">Facturación Automática</span>
+    </div>
+    <img src="flujo_facturacion.png" style="width:1192px;height:563px;max-width:100%;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:block;" />
+  </div>
+
+  <div style="margin-bottom:64px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--blue-border);">
+      <span style="font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-border);">ZE-467</span>
+      <span style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:var(--fg);letter-spacing:-.01em;">Variantes</span>
+    </div>
+    <img src="flujo_variantes.png" style="width:672px;height:1031px;max-width:100%;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:block;" />
+  </div>
+
+</div>
+</div><!-- /view-flujos -->
+
+<div class="footer">
+  <span>Zeus Evolution · Proyecto Variantes Etapa 1</span>
+  <span class="logo">Zeus</span>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">—</h2>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <div class="scaler" id="modal-scaler"></div>
+    </div>
+    <div class="modal-note">Presioná <kbd>Esc</kbd> para cerrar</div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const scaler = document.getElementById('modal-scaler');
+  const modalBody = document.getElementById('modal-body');
+
+  function openModal(type, src, title) {
+    modalTitle.textContent = title;
+    scaler.innerHTML = '';
+    if (type === 'html') {
+      window.open(src, '_blank');
+      return;
+    } else if (type === 'image') {
+      const img = document.createElement('img');
+      img.src = src; img.alt = title;
+      scaler.appendChild(img);
+    }
+    overlay.classList.add('open');
+  }
+
+  function closeModal() { overlay.classList.remove('open'); scaler.innerHTML = ''; }
+
+  function switchTab(tab) {
+    var vp = document.getElementById('view-pantallas');
+    var vf = document.getElementById('view-flujos');
+    vp.style.cssText = tab === 'pantallas' ? 'display:block' : 'display:none';
+    vf.style.cssText = tab === 'flujos'    ? 'display:block' : 'display:none';
+    document.getElementById('tab-pantallas').style.cssText = tab === 'pantallas'
+      ? 'font-size:12.5px;padding:5px 16px;border-radius:6px;background:var(--surface);color:var(--fg);font-weight:500;border:none;font-family:var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);'
+      : 'font-size:12.5px;padding:5px 16px;border-radius:6px;background:none;color:var(--fg-muted);border:none;font-family:var(--sans);cursor:pointer;';
+    document.getElementById('tab-flujos').style.cssText = tab === 'flujos'
+      ? 'font-size:12.5px;padding:5px 16px;border-radius:6px;background:var(--surface);color:var(--fg);font-weight:500;border:none;font-family:var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);'
+      : 'font-size:12.5px;padding:5px 16px;border-radius:6px;background:none;color:var(--fg-muted);border:none;font-family:var(--sans);cursor:pointer;';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  document.querySelectorAll('.proto-card[data-type]').forEach(c => {
+    c.addEventListener('click', e => {
+      e.preventDefault();
+      openModal(c.dataset.type, c.dataset.src, c.dataset.title);
+    });
+  });
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
